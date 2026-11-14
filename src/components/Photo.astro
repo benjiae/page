@@ -1,0 +1,35 @@
+---
+interface Props {
+  src: string
+  alt: string
+  desc: string
+  artist: string
+  artistHref: string
+}
+
+import { Image } from 'astro:assets';
+const { src, alt, desc, author="(Unknown)", authorHref, date="(Not specified)", ...props } = Astro.props;
+---
+
+<div>
+<Image src={src}, formats={['avif', 'webp']} layout='constrained' height={275} fit='scale-down' alt={alt} />
+{desc && <p>{desc}</p>}
+{authorHref && <small>Made by <a href={authorHref}>{author}</a> on the {date}</small>}
+{!authorHref && <small>Made by {author} on the {date}</small>}
+</div>
+
+<style>
+div {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  border: var(--text) 2px solid;
+  background-color: var(--base);
+  width: fit-content;
+}
+
+img:hover {
+  transform: scale(1.1);
+  transition: transform 0.1s;
+}
+</style>
