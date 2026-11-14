@@ -1,21 +1,31 @@
 ---
-const { title, description } = Astro.props;
+const { title, description, image } = Astro.props;
 import "../styles/global.css";
 import Header from "@components/Header.astro"
 ---
 
 <html lang="en">
 	<head>
+		<meta charset="utf-8" />
+
 		<link href="https://booping.synth.download/@benjae" rel="me" />
 		<link href="https://merping.synth.download/@benjae" rel="me" />
 	  <link href="https://is.potatoe.ca/@gaycat" rel="me">
 		<meta name="fediverse:creator" content="benjae@booping.synth.download" />
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
+
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
+
+		<!-- OpenGraph -->
+		<meta name="og:site_name" content="benjae's page!" />
+		<meta name="og:title" content={title} />
+		<meta name="og:description" content={description} />
+		{image && <meta property="og:image" content={image} />}
+		{!image && <meta property="og:image" content="/favicon.svg" />}
+		<meta name="theme-color" content="#89b4fa" />
+
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
     <link
     rel="alternate"
     type="application/rss+xml"
